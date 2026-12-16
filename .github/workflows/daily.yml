@@ -29,7 +29,7 @@ jobs:
           git commit -m "Daily gig board refresh" || echo "no change"
           git push
       - name: Build today's email
-        run: python3 -I scripts/make_issue.py gigs.json issue.json "${{ vars.BOARD_URL }}"
+        run: python3 -I scripts/make_issue.py gigs.json issue.json "${{ vars.BOARD_URL || 'https://clip-sheet.netlify.app/board/' }}"
       - name: Schedule it in Kit
         env:
           KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
