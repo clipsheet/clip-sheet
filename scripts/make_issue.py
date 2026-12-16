@@ -61,6 +61,7 @@ body = f"""<div style="font-family:Arial,Helvetica,sans-serif;color:#111;font-si
 {board_link}
 <div style="background:#fff3c2;border-radius:10px;padding:14px 16px;margin-top:22px;font-size:15px">
 <b>Quick question:</b> would you pay $7 a month for one place that tracks every clipping payout and tells you how much to set aside for taxes? Hit reply with yes, maybe or no.</div>
+<p style="margin:18px 0 0;font-size:15px"><b>Know someone who clips?</b> Forward them this email, or send them <a href="https://clip-sheet.netlify.app" style="color:#ff3d7f;font-weight:bold">clip-sheet.netlify.app</a> to get it free every morning.</p>
 <p style="font-size:13px;color:#888;margin-top:22px">Rates are advertised pay per 1,000 views before platform fees. Budget left is the platform's own estimate and changes fast. Some links may be referral links, which can earn Clip Sheet a small fee at no cost to you. Clip Sheet is independent and not affiliated with any platform.</p>
 </div>"""
 json.dump({"subject": subject, "preview": preview, "html": body, "count": len(top)}, open(out, "w"))
