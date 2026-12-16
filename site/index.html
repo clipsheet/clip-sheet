@@ -111,8 +111,10 @@ footer{background:var(--k);color:#cfc9a8;font-size:14px;padding-block:18px}
    <p class="lede">There are <b>792 clipping gigs</b> open right now. Every morning we send you the best-paying ones, ranked by pay per 1,000 views, before their budgets run dry. Free.</p>
    <form id="f" novalidate>
     <input id="email" name="email" type="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
-    <button class="cta" type="submit">Send me gigs</button>
+    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+    <button class="cta" type="submit" id="go">Send me gigs</button>
    </form>
+   <p id="err" role="alert" style="font-weight:800;color:#c4003a;margin:10px 0 0"></p>
    <div class="fine" id="fine"><span>Free forever</span><span>One email a day</span><span>Unsubscribe in one tap</span></div>
    <div class="thanks" id="thanks" role="status">
     <h3>You're in!</h3>
@@ -124,8 +126,7 @@ footer{background:var(--k);color:#cfc9a8;font-size:14px;padding-block:18px}
      <button type="button" aria-pressed="false">No</button>
     </div>
     <p id="qa"></p>
-    <p style="font-size:14px;margin:10px 0 0;opacity:.75">Preview only: sign-ups aren't saved yet.</p>
-   </div>
+       </div>
   </div>
 
   <div class="stage">
@@ -189,11 +190,20 @@ document.getElementById('gigs').innerHTML=gigs.map((g,i)=>`<div class="gig"><div
 const t=[["omeo.chat clips","$21"],["FC Sim 27","$10"],["Scover skits","$7"],["FamJam","$6"],["AiXfunded","$6"],["KeepNinja","$5"],["Sena","$5"],["Charles Noonan","$5"],["Atlas Grid","$4"],["Fundingpips","$4"]];
 const s=t.map(x=>`<span>${x[0]} <b>${x[1]}</b>/1K</span>`).join('');
 document.getElementById('track').innerHTML=s+s;
-const f=document.getElementById('f'),em=document.getElementById('email');
-f.addEventListener('submit',e=>{e.preventDefault();if(!em.value||!em.checkValidity()){em.focus();em.reportValidity();return}
- f.style.display='none';document.getElementById('fine').style.display='none';document.getElementById('thanks').classList.add('on');f.reset()});
+const f=document.getElementById('f'),em=document.getElementById('email'),go=document.getElementById('go'),err=document.getElementById('err');
+let saved='';
+const post=b=>fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Something went wrong. Please try again.');return j});
+f.addEventListener('submit',async e=>{e.preventDefault();err.textContent='';
+ if(!em.value||!em.checkValidity()){em.focus();em.reportValidity();return}
+ go.disabled=true;go.textContent='Adding you…';
+ try{await post({email:em.value,website:document.getElementById('website').value});saved=em.value;
+  f.style.display='none';document.getElementById('fine').style.display='none';document.getElementById('thanks').classList.add('on');f.reset()}
+ catch(x){err.textContent=x.message}
+ finally{go.disabled=false;go.textContent='Send me gigs'}});
 document.getElementById('q').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- for(const x of document.querySelectorAll('#q button'))x.setAttribute('aria-pressed',x===b);document.getElementById('qa').textContent='Got it, thanks!'});
+ for(const x of document.querySelectorAll('#q button'))x.setAttribute('aria-pressed',x===b);
+ document.getElementById('qa').textContent='Got it, thanks!';
+ if(saved)post({email:saved,answer:b.textContent.trim().toLowerCase()}).catch(()=>{})});
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
