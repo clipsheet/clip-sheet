@@ -28,6 +28,10 @@ def num(s):
 
 ROW = re.compile(r"^(?P<name>.+?)\s+(?:(?P<live>\d+)\s+live\s+)?(?P<views>[\d.,]+\s*[KMB]?)\s+views\s+"
                  r"\$(?P<paid>[\d.,]+\s*[kKmM]?)\+?\s+paid out\s+(?P<clips>[\d.,]+\s*[KMB]?)\s+clips", re.I)
+# Brands we have checked as casino / sports betting / sweepstakes / prediction markets.
+GAMBLING_SLUGS = {"roobet", "duel", "crowncoins", "polymarket", "betpanda", "cashy", "betonline", "legendz",
+                  "novig", "thrill", "yeet", "chexx", "rebet", "moozi", "bitfortune", "degencity", "duelbits",
+                  "packdraw", "underdog", "stake", "shuffle", "rollbit", "kalshi"}
 GAMBLING = re.compile(r"casino|\bbet(s|ting)?\b|sportsbook|sweepstake|gambl|wager|slots|prediction market|degen", re.I)
 
 def main(out):
@@ -52,7 +56,7 @@ def main(out):
             cat = re.match(r"^(.+?) clips with", desc)
             r["desc"] = desc
             r["category"] = cat.group(1).strip() if cat else ""
-            r["gambling"] = bool(GAMBLING.search(desc + " " + text(p)[:3000]))
+            r["gambling"] = r["slug"] in GAMBLING_SLUGS or bool(GAMBLING.search(desc + " " + text(p)[:3000]))
     except Exception as ex:
         print("vues fetch failed:", ex, file=sys.stderr)
     json.dump({"fetched": datetime.datetime.now(datetime.timezone.utc).isoformat(), "brands": rows},
