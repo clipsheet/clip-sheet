@@ -56,7 +56,7 @@ input,select{font:inherit;font-size:16px;min-height:46px;padding:10px 14px;borde
 footer{font-size:14px;color:var(--mute);padding:0 0 32px}
 @media(max-width:640px){.g{grid-template-columns:5.5em minmax(0,1fr)}.left{grid-column:1/-1;width:auto;text-align:left}.big{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.g:hover{transform:none}}
-</style>
+[hidden]{display:none!important}</style>
 </head>
 <body>
 <div class="wrap">
@@ -120,11 +120,11 @@ function filt(){
 }
 function draw(){
  const f=filt();
- $('count').textContent=f.length+' gigs match';
+ $('count').textContent=f.reduce((s,r)=>s+(r.lv||1),0)+' gigs match';
  $('list').innerHTML=f.slice(0,shown).map(r=>{
   const pct=r.bu?Math.max(0,Math.min(100,Math.round((r.l??0)/r.bu*100))):0;
   const V=r.s==='vues';
-  return `<a class="g" href="${V?esc(r.u):'https://contentrewards.com/c/campaigns/'+encodeURIComponent(r.u)}" rel="noopener"><div class="rate"><span class="big">${esc(rate(r))}</span><small>${V?'in the Vues app':r.r==null?'shared prize pool':'per 1K views'}</small></div><div><h3>${esc(r.n)}</h3><div class="meta">${V?'On Vues'+(r.pd?' · '+esc(money(r.pd))+'+ paid to clippers so far':''):esc(r.b)}${r.mx?' · up to '+esc(money(r.mx))+' per clip':''}${r.la?' · launched '+esc(r.la):''}</div><div class="tags">${V&&/Gambling/.test(r.c)?'<span class="k">Gambling</span>':''}${r.t!=='Clipping'?`<span class="k">${esc(r.t)}</span>`:''}${r.p.map(p=>`<span>${esc(p)}</span>`).join('')}${r.c?`<span>${esc(r.c.split(',')[0])}</span>`:''}</div></div><div class="left">${V?'Join free to see rates':r.l!=null?esc(money(r.l))+' of '+esc(money(r.bu))+' left':'Budget not shown'}${V?'':`<div class="bar"><div style="width:${pct}%"></div></div>`}<span class="go">${V?'Open on Vues':'Open gig'}</span></div></a>`}).join('')||'<p>No gigs match. Try fewer filters.</p>';
+  return `<a class="g" href="${V?esc(r.u):'https://contentrewards.com/c/campaigns/'+encodeURIComponent(r.u)}" rel="noopener"><div class="rate"><span class="big">${esc(rate(r))}</span><small>${V?'in the Vues app':r.r==null?'shared prize pool':'per 1K views'}</small></div><div><h3>${esc(r.n)}</h3><div class="meta">${V?'On Vues'+(r.pd?' · '+esc(money(r.pd))+'+ paid to clippers so far':''):esc(r.b)}${r.mx?' · up to '+esc(money(r.mx))+' per clip':''}${r.la?' · launched '+esc(r.la):''}</div><div class="tags">${V&&/Gambling/.test(r.c)?'<span class="k">Gambling</span>':''}${r.t!=='Clipping'?`<span class="k">${esc(r.t)}</span>`:''}${r.p.map(p=>`<span>${esc(p)}</span>`).join('')}${r.c&&r.c.split(',')[0]!=='Gambling'?`<span>${esc(r.c.split(',')[0])}</span>`:''}</div></div><div class="left">${V?'Join free to see rates':r.l!=null?esc(money(r.l))+' of '+esc(money(r.bu))+' left':'Budget not shown'}${V?'':`<div class="bar"><div style="width:${pct}%"></div></div>`}<span class="go">${V?'Open on Vues':'Open gig'}</span></div></a>`}).join('')||'<p>No gigs match. Try fewer filters.</p>';
  $('more').hidden=f.length<=shown;
 }
 for(const id of['q','sort','min','type','src'])$(id).addEventListener('input',()=>{shown=50;draw()});
