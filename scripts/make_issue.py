@@ -48,16 +48,36 @@ for i, r in enumerate(top, 1):
 <td style="padding:14px 0;border-top:1px solid #eeeeee;vertical-align:top;text-align:right;white-space:nowrap">
 <div style="font-size:20px;font-weight:bold;color:#111">{rate_txt(r)}</div><div style="font-size:13px;color:#777">per 1K views</div></td></tr>""")
 
+# Optional: Vues brands (env VUES_JSON); exact rates live in Vues' app, so a short box, not ranked rows
+import os
+vues_box, n_vues = "", 0
+vp = os.environ.get("VUES_JSON", "")
+if vp and os.path.exists(vp):
+    vb = json.load(open(vp)).get("brands", [])
+    n_vues = sum(v["live"] for v in vb)
+    ok = sorted([v for v in vb if not v.get("gambling")], key=lambda v: -v["live"])[:5]
+    n_bet = len([v for v in vb if v.get("gambling")])
+    ref = os.environ.get("VUES_REF", "").strip()
+    if ok or n_bet:
+        items = "".join(f'<li style="margin:4px 0"><a href="{html.escape(ref or v["url"])}" style="color:#111;font-weight:bold">{html.escape(v["brand"])}</a>'
+                        f' · {v["live"]} live{(" · " + html.escape(v["category"])) if v.get("category") else ""}</li>' for v in ok)
+        more = f'<p style="margin:6px 0 0;font-size:14px;color:#555">Plus {n_bet} betting and casino brands on the board (18+, check your local rules).</p>' if n_bet else ""
+        vues_box = f"""<div style="border:2px solid #111;border-radius:10px;padding:14px 16px;margin-top:22px">
+<b>Also hiring on Vues ({n_vues} live campaigns)</b>
+<p style="margin:4px 0 6px;font-size:14px;color:#555">Vues shows exact rates after you join free.</p>
+<ul style="margin:0;padding-left:18px;font-size:15px">{items}</ul>{more}</div>"""
+
 best = top[0] if top else None
 subject = f"Top gig today: {rate_txt(best)} per 1K views" if best else "Today's clipping gigs"
-preview = f"{n_live} live gigs today, {n2} pay $2+. Here are the 10 best."
-board_link = f'<p style="margin:18px 0 0"><a href="{html.escape(BOARD)}" style="color:#ff3d7f;font-weight:bold">See all {n_live} live gigs on the board &rarr;</a></p>' if BOARD else ""
+preview = f"{n_live + n_vues} live gigs today, {n2} pay $2+. Here are the 10 best."
+board_link = f'<p style="margin:18px 0 0"><a href="{html.escape(BOARD)}" style="color:#ff3d7f;font-weight:bold">See all {n_live + n_vues} live gigs on the board &rarr;</a></p>' if BOARD else ""
 
 body = f"""<div style="font-family:Arial,Helvetica,sans-serif;color:#111;font-size:16px;line-height:1.55;max-width:600px">
 <p style="font-size:14px;color:#666;margin:0 0 6px">Clip Sheet · {dstr}</p>
 <h1 style="font-size:26px;line-height:1.2;margin:0 0 10px">{n_live} gigs are open today. These 10 pay best.</h1>
 <p style="margin:0 0 14px">Morning! The typical gig pays about ${median:.2f} per 1,000 views today. Every gig below pays more, and each one still has budget left.</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">{''.join(rows)}</table>
+{vues_box}
 {board_link}
 <div style="background:#fff3c2;border-radius:10px;padding:14px 16px;margin-top:22px;font-size:15px">
 <b>Quick question:</b> would you pay $7 a month for one place that tracks every clipping payout and tells you how much to set aside for taxes? Hit reply with yes, maybe or no.</div>

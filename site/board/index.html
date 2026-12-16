@@ -62,7 +62,7 @@ footer{font-size:14px;color:var(--mute);padding:0 0 32px}
 <div class="wrap">
  <header><div class="logo"><i></i>Clip Sheet</div></header>
  <h1 id="h">Every live clipping gig, ranked by pay</h1>
- <p class="sub">All open campaigns on Content Rewards in one list. Filter by where you post, set your minimum pay, and tap a gig to open its page.</p>
+ <p class="sub">All open campaigns from Content Rewards and Vues in one list. Filter by where you post, set your minimum pay, and tap a gig to open its page.</p>
  <div class="stats" id="stats"></div>
 <div class="join" id="join"><b>Get the top 10 in your inbox every morning. Free.</b>
   <form id="jf" novalidate><input id="jemail" type="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required><input id="jweb" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px"><button type="submit" id="jgo">Send me gigs</button></form>
@@ -82,6 +82,11 @@ footer{font-size:14px;color:var(--mute);padding:0 0 32px}
     <option value="3">$3+ per 1K</option>
     <option value="5">$5+ per 1K</option>
    </select>
+   <select id="src" aria-label="Source">
+    <option value="">All sources</option>
+    <option value="cr">Content Rewards</option>
+    <option value="vues">Vues</option>
+   </select>
    <select id="type" aria-label="Type">
     <option value="">All types</option>
     <option>Clipping</option>
@@ -95,7 +100,7 @@ footer{font-size:14px;color:var(--mute);padding:0 0 32px}
  </div>
  <div id="list"><p>Loading gigs…</p></div>
  <button id="more" type="button" hidden>Show 50 more</button>
- <footer id="foot">Pay is the advertised rate per 1,000 views before platform fees. Budget left is the platform's own estimate. "UGC" means you film original content rather than clip. Clip Sheet is a working name and is not affiliated with Content Rewards.</footer>
+ <footer id="foot">Pay is the advertised rate per 1,000 views before platform fees. Budget left is the platform's own estimate. "UGC" means you film original content rather than clip. Clip Sheet is a working name and is not affiliated with Content Rewards or Vues. Vues shows exact rates inside its app after you join free. Gigs tagged Gambling promote betting or casino brands: check you are old enough and that it is legal where you live.</footer>
 </div>
 <script>
 {
@@ -105,11 +110,11 @@ const P=['TikTok','Instagram','YouTube','X','Facebook'];
 let rows=[],shown=50,plats=new Set();
 $('plat').innerHTML=P.map(p=>`<button type="button" data-p="${p}" aria-pressed="false">${p}</button>`).join('');
 const money=n=>n==null?'':'$'+(n>=1000?(n/1000).toFixed(n>=10000?0:1)+'K':Math.round(n));
-const rate=r=>r.r==null?'Pool':(r.rl!=null&&r.rl<r.r?'Up to ':'')+'$'+r.r.toFixed(2);
+const rate=r=>r.s==='vues'?'See rate':r.r==null?'Pool':(r.rl!=null&&r.rl<r.r?'Up to ':'')+'$'+r.r.toFixed(2);
 const ts=s=>{const d=Date.parse(s);return isNaN(d)?0:d};
 function filt(){
- const q=$('q').value.trim().toLowerCase(),min=+$('min').value,t=$('type').value,s=$('sort').value;
- let f=rows.filter(r=>(!q||(r.n+' '+r.b+' '+r.c).toLowerCase().includes(q))&&(r.r??0)>=min&&(!t||r.t===t)&&(!plats.size||[...plats].every(p=>r.p.includes(p))));
+ const q=$('q').value.trim().toLowerCase(),min=+$('min').value,t=$('type').value,s=$('sort').value,sr=$('src').value;
+ let f=rows.filter(r=>(!q||(r.n+' '+r.b+' '+r.c).toLowerCase().includes(q))&&(r.r??0)>=min&&(!t||r.t===t)&&(!sr||(r.s||'cr')===sr)&&(!plats.size||[...plats].every(p=>r.p.includes(p))));
  const k={pay:r=>-(r.r??0),left:r=>-(r.l??0),new:r=>-ts(r.la)}[s];
  return f.sort((a,b)=>k(a)-k(b)||(b.l??0)-(a.l??0));
 }
@@ -118,10 +123,11 @@ function draw(){
  $('count').textContent=f.length+' gigs match';
  $('list').innerHTML=f.slice(0,shown).map(r=>{
   const pct=r.bu?Math.max(0,Math.min(100,Math.round((r.l??0)/r.bu*100))):0;
-  return `<a class="g" href="https://contentrewards.com/c/campaigns/${encodeURIComponent(r.u)}"><div class="rate"><span class="big">${esc(rate(r))}</span><small>${r.r==null?'shared prize pool':'per 1K views'}</small></div><div><h3>${esc(r.n)}</h3><div class="meta">${esc(r.b)}${r.mx?' · up to '+esc(money(r.mx))+' per clip':''}${r.la?' · launched '+esc(r.la):''}</div><div class="tags">${r.t!=='Clipping'?`<span class="k">${esc(r.t)}</span>`:''}${r.p.map(p=>`<span>${esc(p)}</span>`).join('')}${r.c?`<span>${esc(r.c.split(',')[0])}</span>`:''}</div></div><div class="left">${r.l!=null?esc(money(r.l))+' of '+esc(money(r.bu))+' left':'Budget not shown'}<div class="bar"><div style="width:${pct}%"></div></div><span class="go">Open gig</span></div></a>`}).join('')||'<p>No gigs match. Try fewer filters.</p>';
+  const V=r.s==='vues';
+  return `<a class="g" href="${V?esc(r.u):'https://contentrewards.com/c/campaigns/'+encodeURIComponent(r.u)}" rel="noopener"><div class="rate"><span class="big">${esc(rate(r))}</span><small>${V?'in the Vues app':r.r==null?'shared prize pool':'per 1K views'}</small></div><div><h3>${esc(r.n)}</h3><div class="meta">${V?'On Vues'+(r.pd?' · '+esc(money(r.pd))+'+ paid to clippers so far':''):esc(r.b)}${r.mx?' · up to '+esc(money(r.mx))+' per clip':''}${r.la?' · launched '+esc(r.la):''}</div><div class="tags">${V&&/Gambling/.test(r.c)?'<span class="k">Gambling</span>':''}${r.t!=='Clipping'?`<span class="k">${esc(r.t)}</span>`:''}${r.p.map(p=>`<span>${esc(p)}</span>`).join('')}${r.c?`<span>${esc(r.c.split(',')[0])}</span>`:''}</div></div><div class="left">${V?'Join free to see rates':r.l!=null?esc(money(r.l))+' of '+esc(money(r.bu))+' left':'Budget not shown'}${V?'':`<div class="bar"><div style="width:${pct}%"></div></div>`}<span class="go">${V?'Open on Vues':'Open gig'}</span></div></a>`}).join('')||'<p>No gigs match. Try fewer filters.</p>';
  $('more').hidden=f.length<=shown;
 }
-for(const id of['q','sort','min','type'])$(id).addEventListener('input',()=>{shown=50;draw()});
+for(const id of['q','sort','min','type','src'])$(id).addEventListener('input',()=>{shown=50;draw()});
 $('plat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=b.dataset.p;plats.has(p)?plats.delete(p):plats.add(p);b.setAttribute('aria-pressed',plats.has(p));shown=50;draw()});
 $('more').addEventListener('click',()=>{shown+=50;draw()});
 const jf=$('jf');jf.addEventListener('submit',async e=>{e.preventDefault();const em=$('jemail');if(!em.value||!em.checkValidity()){em.reportValidity();return}
@@ -132,8 +138,9 @@ fetch('board-data.json').then(r=>r.json()).then(d=>{
  rows=d.rows;
  const rs=rows.map(r=>r.r).filter(x=>x!=null).sort((a,b)=>a-b),med=rs[Math.floor(rs.length/2)];
  const when=new Date(d.fetched);
- $('h').textContent=rows.length+' live clipping gigs, ranked by pay';
- $('stats').innerHTML=[[rows.length,'live gigs'],[rows.filter(r=>(r.r??0)>=2).length,'pay $2+ per 1K'],['$'+med.toFixed(2),'typical pay per 1K'],[money(rows.reduce((s,r)=>s+(r.l||0),0)),'budget still open']].map(x=>`<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('');
+ const total=rows.reduce((s,r)=>s+(r.lv||1),0);
+ $('h').textContent=total+' live clipping gigs, ranked by pay';
+ $('stats').innerHTML=[[total,'live gigs'],[rows.filter(r=>(r.r??0)>=2).length,'pay $2+ per 1K'],['$'+med.toFixed(2),'typical pay per 1K'],[money(rows.reduce((s,r)=>s+(r.l||0),0)),'budget still open']].map(x=>`<div><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('');
  $('foot').textContent='Updated '+when.toLocaleString([], {dateStyle:'medium',timeStyle:'short'})+'. '+$('foot').textContent;
  draw();
 }).catch(()=>{$('list').innerHTML='<p>Couldn\'t load the gig list. Reload to try again.</p>'});
