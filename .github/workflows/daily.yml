@@ -30,7 +30,7 @@ jobs:
         run: python3 -I scripts/fetch_vues.py vues.json
       - name: Refresh the gig board
         run: |
-          VUES_REF="${{ vars.VUES_REF }}" python3 -I scripts/build_board.py gigs.json site/board/board-data.json vues.json
+          VUES_REF="${{ vars.VUES_REF || 'https://vues.app/r/szguj7zf' }}" python3 -I scripts/build_board.py gigs.json site/board/board-data.json vues.json
           python3 -I scripts/make_social.py gigs.json site/social
           git config user.name "clip-sheet-bot"
           git config user.email "clip-sheet-bot@users.noreply.github.com"
@@ -40,7 +40,7 @@ jobs:
       - name: Build today's email
         env:
           VUES_JSON: vues.json
-          VUES_REF: ${{ vars.VUES_REF }}
+          VUES_REF: ${{ vars.VUES_REF || 'https://vues.app/r/szguj7zf' }}
         run: python3 -I scripts/make_issue.py gigs.json issue.json "${{ vars.BOARD_URL || 'https://clip-sheet.netlify.app/board/' }}"
       - name: Schedule it in Kit
         if: ${{ github.event_name == 'schedule' || inputs.send_newsletter }}
