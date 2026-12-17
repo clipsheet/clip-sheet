@@ -1,211 +1,184 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clip Sheet sign-up page</title>
-<meta name="claude:search" content="A bold, playful sign-up page for a free daily email that lists the best-paying clipping gigs, ranked by pay per 1,000 views. Visitors enter an email and answer one optional question about paying for an income and tax tracker. Loud yellow, hot pink and black pop-art style with stickers, a scrolling ticker of gig rates and a tilted phone showing the morning email. A newsletter landing page.">
+<title>Clip Sheet: the best-paying clipping gigs, every morning</title>
+<meta name="description" content="Free daily email with the best-paying clipping gigs from Content Rewards, Vues and Promote.fun, ranked by pay per 1,000 views.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--y:#ffe14d;--p:#ff3d7f;--k:#111;--w:#fff;--bg:light-dark(#ffe14d,#17150a);--ink:light-dark(#111,#fff6c7);--card:light-dark(#fff,#26230f);--line:light-dark(#111,#fff6c7)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:500 17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
-.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-h1,h2,.logo,.num,.stk{font-family:"Archivo Black",Archivo,system-ui,sans-serif;font-weight:400;line-height:1.02;margin:0}
-/* dotted pop texture */
-.dots{background-image:radial-gradient(light-dark(rgba(17,17,17,.13),rgba(255,246,199,.08)) 1.6px,transparent 1.7px);background-size:18px 18px}
-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px}
-.logo{font-size:24px;display:flex;align-items:center;gap:10px}
-.logo i{width:34px;height:34px;border-radius:10px;background:var(--p);border:3px solid var(--line);display:grid;place-items:center;transform:rotate(-8deg)}
-.logo i::after{content:"";border-left:11px solid var(--w);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
-.pill{font-weight:800;font-size:15px;background:var(--card);border:3px solid var(--line);border-radius:999px;padding:6px 14px;display:flex;align-items:center;gap:8px;white-space:nowrap}
-.pill::before{content:"";width:10px;height:10px;border-radius:50%;background:#19c26b;box-shadow:0 0 0 3px rgba(25,194,107,.3)}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(16px,3vw,40px) clamp(40px,6vw,80px)}
-h1{font-size:clamp(46px,7.4vw,92px);letter-spacing:-.02em}
-h1 span{display:block}
-.lede{font-size:clamp(18px,1.6vw,21px);max-width:31em;margin:22px 0 26px}
-.lede b{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:0 6px;white-space:nowrap}
-form{display:flex;flex-wrap:wrap;gap:12px;max-width:560px;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:10px;box-shadow:8px 8px 0 var(--line)}
-input[type=email]{flex:1 1 220px;font:inherit;font-size:17px;padding:12px 14px;border:0;border-radius:10px;background:transparent;color:var(--ink);min-height:54px}
-input[type=email]:focus{outline:none}
-form:focus-within{box-shadow:8px 8px 0 var(--p)}
-button{font:inherit}
-.cta{font-family:"Archivo Black",sans-serif;font-size:18px;padding:12px 24px;border-radius:12px;border:3px solid var(--line);background:var(--p);color:var(--w);cursor:pointer;min-height:54px;transition:transform .12s}
-.cta:hover{transform:rotate(-2deg) scale(1.04)}
-:focus-visible{outline:3px solid var(--p);outline-offset:3px}
-.fine{font-size:14px;font-weight:700;margin-top:16px;display:flex;flex-wrap:wrap;gap:6px 16px}
-.fine span::before{content:"✓ ";color:var(--p)}
-.thanks{display:none;max-width:560px;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:22px;box-shadow:8px 8px 0 var(--p)}
+:root{--ink:#0B0B0F;--mute:#5B6170;--line:#E4E8EF;--soft:#F5F7FB;--blue:#2F5BFF;--blue2:#1E3FD1;--chip:#E6ECFF}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}a:hover{color:var(--blue2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:18px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.navlink{font-size:15px;font-weight:600;text-decoration:none}
+.hero{background:var(--soft);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;padding-top:64px;padding-bottom:72px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--blue2);background:var(--chip);border-radius:999px;padding:6px 12px}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+h1{margin:18px 0 16px;font-weight:800;font-size:clamp(38px,5.4vw,60px);line-height:1.04;letter-spacing:-.04em}
+.lede{margin:0 0 26px;font-size:18px;line-height:1.55;color:#4A4F5C;max-width:540px}
+form{display:flex;gap:10px;max-width:520px}
+label.sr{position:absolute;left:-9999px}
+input[type=email]{flex:1;min-width:0;height:54px;border-radius:10px;border:1px solid #D5DAE3;background:#fff;padding:0 16px;font:inherit;font-size:16px;color:var(--ink)}
+input[type=email]:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.cta{height:54px;border-radius:10px;border:0;background:var(--blue);color:#fff;font:inherit;font-weight:700;font-size:16px;padding:0 22px;cursor:pointer;white-space:nowrap}
+.cta:hover{background:var(--blue2)}.cta:disabled{opacity:.7;cursor:wait}
+.fine{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:14px;color:var(--mute)}
+.fine span::before{content:"✓ ";color:var(--blue)}
+#err{color:#B42318;font-weight:600;margin:10px 0 0;min-height:0}
+.thanks{display:none;max-width:520px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 8px 24px rgba(16,24,40,.06)}
 .thanks.on{display:block}
-.thanks h3{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:26px;margin:0 0 6px}
-.q{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.q button{font-weight:800;font-size:16px;min-height:46px;padding:8px 20px;border:3px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}
-.q button[aria-pressed=true]{background:var(--p);color:var(--w)}
-#qa{font-weight:700;margin:10px 0 0}
-/* phone + stickers */
-.stage{position:relative;justify-self:center;width:min(100%,380px);padding:30px 10px}
-.phone{background:var(--k);border-radius:46px;padding:12px;border:3px solid var(--k);box-shadow:16px 16px 0 var(--p);transform:rotate(3deg)}
-.screen{background:var(--w);color:var(--k);border-radius:36px;overflow:hidden;padding:16px 16px 20px}
-.bar{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:12px}
-.mh{font-family:"Archivo Black",sans-serif;font-size:21px;line-height:1.1}
-.ms{font-size:13px;color:#666;margin:4px 0 10px}
-.gig{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:2px dashed #eee}
-.rk{width:28px;height:28px;border-radius:9px;background:var(--y);border:2px solid var(--k);font-weight:800;font-size:13px;display:grid;place-items:center}
-.gig strong{display:block;font-size:14px;line-height:1.2}
-.gig span{font-size:13px;color:#666}
-.pay{font-family:"Archivo Black",sans-serif;font-size:17px;text-align:right}
-.pay small{display:block;font:700 13px Archivo,sans-serif;color:#777}
-.stk{position:absolute;z-index:2;border:3px solid var(--k);color:var(--k);text-align:center;box-shadow:5px 5px 0 var(--k)}
-.s1{top:0;left:-18px;background:var(--p);color:var(--w);width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font-size:15px;transform:rotate(-14deg);padding:10px}
-.s1 b{display:block;font-size:32px;font-weight:400}
-.s2{bottom:40px;right:-14px;background:var(--y);padding:10px 16px;border-radius:14px;font-size:22px;transform:rotate(9deg)}
-.s3{top:44%;left:-30px;background:var(--w);padding:8px 14px;border-radius:999px;font-size:15px;transform:rotate(-6deg)}
-@media(prefers-reduced-motion:no-preference){.s1{animation:bob 3.2s ease-in-out infinite}.s2{animation:bob 3.8s ease-in-out .6s infinite}@keyframes bob{50%{translate:0 -8px}}}
-/* ticker */
-.tick{background:var(--k);color:var(--y);border-block:3px solid var(--k);overflow:hidden;transform:rotate(-1.2deg);margin:0 -10px}
-.track{display:flex;gap:0;width:max-content}
-.track span{font-family:"Archivo Black",sans-serif;font-size:20px;padding:14px 22px;white-space:nowrap}
-.track span b{color:var(--p);font-weight:400}
-@media(prefers-reduced-motion:no-preference){.track{animation:run 38s linear infinite}@keyframes run{to{transform:translateX(-50%)}}}
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-block:clamp(48px,6vw,84px)}
-.st{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:22px 24px;box-shadow:8px 8px 0 var(--line)}
-.st:nth-child(1){transform:rotate(-1.5deg)}.st:nth-child(2){transform:rotate(1deg);background:var(--p);color:var(--w)}.st:nth-child(3){transform:rotate(-.5deg)}
-.num{font-size:clamp(44px,6vw,72px)}
-.st p{margin:6px 0 0;font-weight:700}
-.src{font-size:14px;font-weight:700;margin:-40px 0 0;opacity:.8}
-/* how */
-.how{background:var(--k);color:var(--w);padding-block:clamp(48px,6vw,88px)}
-h2{font-size:clamp(34px,4.6vw,58px);margin-bottom:28px}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.step{border-radius:22px;padding:24px;border:3px solid var(--w);color:var(--k)}
-.step:nth-child(1){background:var(--y);transform:rotate(-2deg)}.step:nth-child(2){background:var(--p);color:var(--w);transform:rotate(1.5deg)}.step:nth-child(3){background:var(--w);transform:rotate(-1deg)}
-.step em{font:400 54px/1 "Archivo Black",sans-serif;font-style:normal}
-.step h3{font-size:22px;margin:8px 0 6px;font-weight:800}
-.step p{margin:0}
-/* faq */
-.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding-block:clamp(48px,6vw,84px)}
-details{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:16px 20px}
-summary{font-weight:800;font-size:19px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:30px;align-items:center}
+.thanks h3{margin:0 0 6px;font-size:22px;letter-spacing:-.02em}
+.thanks p{margin:0;color:#4A4F5C;line-height:1.5}
+.q{display:flex;gap:8px;margin-top:12px}
+.q button{height:44px;min-width:76px;border-radius:10px;border:1px solid #D5DAE3;background:#fff;font:inherit;font-weight:600;cursor:pointer}
+.q button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 12px 32px rgba(16,24,40,.08)}
+.card .hd{display:flex;justify-content:space-between;padding:15px 18px;background:#FAFBFD;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;color:var(--mute)}
+.gig{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 18px;border-bottom:1px solid #EEF1F5;text-decoration:none;color:inherit}
+.gig:last-child{border-bottom:0}.gig:hover{background:#FAFBFD}
+.gig b{display:block;font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:280px}
+.gig small{font-size:13px;color:var(--mute)}
+.gig .pay{font-weight:700;font-size:18px;white-space:nowrap}
+.card .ft{display:block;text-align:center;padding:14px;font-weight:600;font-size:14px;border-top:1px solid var(--line);text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:48px 0 8px}
+.stats div b{display:block;font-weight:800;font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;color:var(--blue)}
+.stats div span{font-size:14px;color:var(--mute)}
+.src{font-size:13px;color:var(--mute);margin:12px 0 0}
+section h2{font-weight:800;font-size:clamp(26px,3.4vw,36px);letter-spacing:-.03em;margin:0 0 20px}
+.how{padding-top:56px;padding-bottom:24px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:14px;padding:20px}
+.step em{font-style:normal;display:inline-flex;width:30px;height:30px;border-radius:8px;background:var(--chip);color:var(--blue2);font-weight:700;align-items:center;justify-content:center;margin-bottom:12px}
+.step h3{margin:0 0 4px;font-size:17px}.step p{margin:0;color:var(--mute);line-height:1.5;font-size:15px}
+.faq{padding-top:40px;padding-bottom:24px}.faq>*{max-width:760px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:600;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font:400 26px/1 "Archivo Black",sans-serif;color:var(--p)}
-details[open] summary::after{content:"–"}
-details p{margin:10px 0 2px}
-.end{background:var(--p);color:var(--w);text-align:center;padding-block:clamp(56px,7vw,100px);border-top:3px solid var(--k)}
-.end h2{margin-bottom:22px}
-.end a{display:inline-block;font:400 20px "Archivo Black",sans-serif;background:var(--y);color:var(--k);border:3px solid var(--k);border-radius:14px;padding:16px 30px;text-decoration:none;box-shadow:6px 6px 0 var(--k);transform:rotate(-2deg)}
-footer{background:var(--k);color:#cfc9a8;font-size:14px;padding-block:18px}
-@media(max-width:860px){.hero,.faq{grid-template-columns:minmax(0,1fr)}.steps,.stats{grid-template-columns:minmax(0,1fr)}.src{margin-top:-24px}.stage{margin-top:10px}.s1{left:0}.s3{left:-6px}.s2{right:0}}
+summary::after{content:"+";color:var(--blue);font-weight:700}details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:#4A4F5C;line-height:1.55}
+.end{margin:48px 0 0;background:var(--ink);color:#fff}
+.end .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-top:44px;padding-bottom:44px}
+.end h2{margin:0;color:#fff;font-size:clamp(24px,3vw,32px)}
+.end a{display:inline-flex;align-items:center;height:52px;padding:0 24px;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none}
+footer{font-size:13px;color:var(--mute);padding:22px 0;background:var(--soft)}
+@media (max-width:860px){
+ .hero .wrap{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:36px;padding-bottom:40px}
+ form{flex-direction:column}input[type=email]{flex:none;width:100%}.cta{width:100%}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .gig b{max-width:210px}
+}
 </style>
 </head>
 <body>
-<div class="dots">
- <nav class="wrap"><div class="logo"><i></i>Clip Sheet</div><div class="pill" id="live">792 gigs live now</div></nav>
-
- <section class="wrap hero">
+<header class="wrap">
+ <nav>
+  <a class="logo" href="/"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="7" fill="#2F5BFF"/><path d="M7 8h10M7 12h10M7 16h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Clip Sheet</a>
+  <a class="navlink" href="/board/">Gig board</a>
+ </nav>
+</header>
+<section class="hero">
+ <div class="wrap">
   <div>
-   <h1><span>Get paid</span><span>to clip.</span><span>We find</span><span>the gigs.</span></h1>
-   <p class="lede">There are <b>792 clipping gigs</b> open right now. Every morning we send you the best-paying ones, ranked by pay per 1,000 views, before their budgets run dry. Free.</p>
+   <span class="chip"><i></i><span><span id="chipn">850+</span> gigs live right now</span></span>
+   <h1>The best-paying clipping gigs, every morning.</h1>
+   <p class="lede">We check Content Rewards, Vues and Promote.fun every day and send you the top gigs, ranked by pay per 1,000 views. Free.</p>
    <form id="f" novalidate>
-    <input id="email" name="email" type="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
+    <label class="sr" for="email">Email address</label>
+    <input id="email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required>
     <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
-    <button class="cta" type="submit" id="go">Send me gigs</button>
+    <button class="cta" type="submit" id="go">Get the free list</button>
    </form>
-   <p id="err" role="alert" style="font-weight:800;color:#c4003a;margin:10px 0 0"></p>
-   <div class="fine" id="fine"><span>Free forever</span><span>One email a day</span><span>Unsubscribe in one tap</span></div>
+   <p id="err" role="alert"></p>
+   <div class="fine" id="fine"><span>Free</span><span>1 email a day</span><span>Unsubscribe in one tap</span></div>
    <div class="thanks" id="thanks" role="status">
     <h3>You're in!</h3>
-    Your first Clip Sheet lands tomorrow morning. One quick question, totally optional:
-    <p style="margin:12px 0 0;font-weight:800">Would you pay $7 a month to track all your clipping income and taxes in one place?</p>
+    <p>Your first Clip Sheet lands tomorrow at 7 AM. One quick question, totally optional:</p>
+    <p style="margin-top:12px;font-weight:600;color:var(--ink)">Would you pay $7 a month to track all your clipping income and taxes in one place?</p>
     <div class="q" id="q">
      <button type="button" aria-pressed="false">Yes</button>
      <button type="button" aria-pressed="false">Maybe</button>
      <button type="button" aria-pressed="false">No</button>
     </div>
-    <p id="qa"></p>
-       </div>
-  </div>
-
-  <div class="stage">
-   <div class="stk s1"><div><b>$21</b>per 1K views, top gig today</div></div>
-   <div class="stk s3">New gigs daily</div>
-   <div class="stk s2">FREE</div>
-   <div class="phone" aria-label="Example of the morning email">
-    <div class="screen">
-     <div class="bar"><span>7:02</span><span>Inbox</span></div>
-     <div class="mh">Today's top 5 clipping gigs</div>
-     <div class="ms">Clip Sheet · Wed, Dec 16</div>
-     <div id="gigs"></div>
-    </div>
+    <p id="qa" style="margin-top:10px"></p>
    </div>
   </div>
- </section>
-</div>
-
-<div class="tick" aria-hidden="true"><div class="track" id="track"></div></div>
-
-<section class="wrap">
- <div class="stats">
-  <div class="st"><div class="num">792</div><p>clipping gigs open today</p></div>
-  <div class="st"><div class="num">289</div><p>of them pay $2+ per 1,000 views</p></div>
-  <div class="st"><div class="num">$1.75M</div><p>in campaign budget still up for grabs</p></div>
- </div>
- <p class="src">Live campaigns on Content Rewards, counted Dec 16, 2026. Rates are before platform fees.</p>
-</section>
-
-<section class="how" style="margin-top:clamp(48px,6vw,84px)">
- <div class="wrap">
-  <h2>Stop scrolling five apps.</h2>
-  <div class="steps">
-   <div class="step"><em>1</em><h3>We scan every gig</h3><p>All the open campaigns, checked every morning, so you never miss a good one.</p></div>
-   <div class="step"><em>2</em><h3>You get the best</h3><p>Ranked by pay, with budget left and max payout per clip. Dead gigs filtered out.</p></div>
-   <div class="step"><em>3</em><h3>You clip and cash in</h3><p>Tap a gig, open its page, post before the money's gone.</p></div>
+  <div class="card" aria-label="Today's top gigs">
+   <div class="hd"><span>Top gigs today</span><span>Pay / 1K views</span></div>
+   <div id="top">
+    <a class="gig" href="/board/"><div><b>omeo.chat viral clips</b><small>Entertainment · $994 left</small></div><div class="pay">$21.00</div></a>
+    <a class="gig" href="/board/"><div><b>ferza YouTube tutorials</b><small>AI tools · $6K left</small></div><div class="pay">$20.00</div></a>
+    <a class="gig" href="/board/"><div><b>Buzzlytics</b><small>SaaS · $1K left</small></div><div class="pay">$20.00</div></a>
+   </div>
+   <a class="ft" href="/board/">See every live gig →</a>
   </div>
  </div>
 </section>
-
+<section class="wrap">
+ <div class="stats">
+  <div><b id="s1">850+</b><span>live gigs today</span></div>
+  <div><b id="s2">290</b><span>pay $2+ per 1K views</span></div>
+  <div><b id="s3">$1.7M</b><span>in budget still open</span></div>
+ </div>
+ <p class="src" id="src">Live campaigns from Content Rewards, Vues and Promote.fun, refreshed every morning. Rates are before platform fees.</p>
+</section>
+<section class="wrap how">
+ <h2>How it works</h2>
+ <div class="steps">
+  <div class="step"><em>1</em><h3>We scan every gig</h3><p>Three platforms, checked every morning, so you never miss a good one.</p></div>
+  <div class="step"><em>2</em><h3>You get the best ones</h3><p>Ranked by pay, with budget left. Dead gigs filtered out.</p></div>
+  <div class="step"><em>3</em><h3>You clip and get paid</h3><p>Tap a gig, open its page, and post before the budget runs out.</p></div>
+ </div>
+</section>
 <section class="wrap faq">
+ <h2>Questions</h2>
  <details open><summary>Is it really free?</summary><p>Yes. Some links are referral links, which can earn us a small fee from the platform. It never costs you anything or lowers your pay.</p></details>
  <details><summary>Do I need a big following?</summary><p>No. Most gigs pay by the views on each clip, not your follower count. If a gig has a view minimum, we tell you.</p></details>
  <details><summary>What's clipping?</summary><p>Brands and creators pay you to cut short clips from their videos and post them on TikTok, Instagram, YouTube or X. You earn per 1,000 views.</p></details>
  <details><summary>How much can I make?</summary><p>It depends on your views and which gigs you pick. We show you the rates so you can do the math. We won't promise numbers.</p></details>
 </section>
-
 <section class="end">
  <div class="wrap">
   <h2>Tomorrow's best gigs, before everyone else.</h2>
-  <a href="#f">Send me gigs</a>
+  <a href="#email">Get the free list</a>
  </div>
 </section>
-
-<footer><div class="wrap">Clip Sheet is a working name. Independent, not affiliated with any clipping platform.</div></footer>
-
+<footer><div class="wrap">Clip Sheet is independent and not affiliated with any clipping platform.</div></footer>
 <script>
 {
-const gigs=[["FC Sim 27","Gaming · 99% budget left","10"],["Scover drama skits","Storytime · 100% left","7"],["FamJam holiday cam","Tech · 99% left","6"],["Sena gym app","Fitness · 57% left","5"],["Atlas Grid","Gaming · 100% left","4"]];
-document.getElementById('gigs').innerHTML=gigs.map((g,i)=>`<div class="gig"><div class="rk">${i+1}</div><div><strong>${g[0]}</strong><span>${g[1]}</span></div><div class="pay">$${g[2]}<small>per 1K</small></div></div>`).join('');
-const t=[["omeo.chat clips","$21"],["FC Sim 27","$10"],["Scover skits","$7"],["FamJam","$6"],["AiXfunded","$6"],["KeepNinja","$5"],["Sena","$5"],["Charles Noonan","$5"],["Atlas Grid","$4"],["Fundingpips","$4"]];
-const s=t.map(x=>`<span>${x[0]} <b>${x[1]}</b>/1K</span>`).join('');
-document.getElementById('track').innerHTML=s+s;
-const f=document.getElementById('f'),em=document.getElementById('email'),go=document.getElementById('go'),err=document.getElementById('err');
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+(n>=1e6?(n/1e6).toFixed(1)+'M':n>=1000?(n/1000).toFixed(n>=10000?0:1)+'K':Math.round(n));
+fetch('/board/board-data.json').then(r=>r.json()).then(d=>{
+ const rows=d.rows||[];
+ const total=rows.reduce((s,r)=>s+(r.lv||1),0);
+ $('chipn').textContent=total;$('s1').textContent=total;
+ $('s2').textContent=rows.filter(r=>(r.r??0)>=2).length;
+ $('s3').textContent=money(rows.reduce((s,r)=>s+(r.l||0),0));
+ const top=rows.filter(r=>r.r!=null&&r.t!=='Per post'&&r.t!=='Pool'&&(r.l??0)>=150).sort((a,b)=>b.r-a.r).slice(0,4);
+ if(top.length)$('top').innerHTML=top.map(r=>{const href=/^https?:/.test(r.u)?r.u:'https://contentrewards.com/c/campaigns/'+encodeURIComponent(r.u);
+  return `<a class="gig" href="${esc(href)}" rel="noopener"><div><b>${esc(r.n)}</b><small>${esc((r.c||r.b||'').split(',')[0])} · ${esc(money(r.l))} left</small></div><div class="pay">$${r.r.toFixed(2)}</div></a>`}).join('');
+}).catch(()=>{});
+const f=$('f'),em=$('email'),go=$('go'),err=$('err');
 let saved='';
 const post=b=>fetch('/api/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Something went wrong. Please try again.');return j});
 f.addEventListener('submit',async e=>{e.preventDefault();err.textContent='';
  if(!em.value||!em.checkValidity()){em.focus();em.reportValidity();return}
  go.disabled=true;go.textContent='Adding you…';
- try{await post({email:em.value,website:document.getElementById('website').value});saved=em.value;
-  f.style.display='none';document.getElementById('fine').style.display='none';document.getElementById('thanks').classList.add('on');f.reset()}
+ try{await post({email:em.value,website:$('website').value});saved=em.value;
+  f.style.display='none';$('fine').style.display='none';$('thanks').classList.add('on');f.reset()}
  catch(x){err.textContent=x.message}
- finally{go.disabled=false;go.textContent='Send me gigs'}});
-document.getElementById('q').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ finally{go.disabled=false;go.textContent='Get the free list'}});
+$('q').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  for(const x of document.querySelectorAll('#q button'))x.setAttribute('aria-pressed',x===b);
- document.getElementById('qa').textContent='Got it, thanks!';
+ $('qa').textContent='Got it, thanks!';
  if(saved)post({email:saved,answer:b.textContent.trim().toLowerCase()}).catch(()=>{})});
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
