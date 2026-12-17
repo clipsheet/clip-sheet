@@ -16,7 +16,8 @@ for r in d["all"]:
         "r": r["rate_max"], "rl": r["rate_min"], "t": kind,
         "p": [x.strip() for x in clean(r["platforms"]).split(",") if x.strip()],
         "c": cats, "l": left, "bu": r["budget"], "mx": r["max_payout"],
-        "la": r["launched"], "u": r["url"].rsplit("/", 1)[-1],
+        "la": r["launched"], "s": r.get("source", "cr"),
+        "u": r["url"].rsplit("/", 1)[-1] if "contentrewards.com" in r["url"] else r["url"],
     })
 # Optional 3rd arg: vues.json from fetch_vues.py (brand-level, rate shown inside Vues' app)
 import os

@@ -62,7 +62,7 @@ footer{font-size:14px;color:var(--mute);padding:0 0 32px}
 <div class="wrap">
  <header><div class="logo"><i></i>Clip Sheet</div></header>
  <h1 id="h">Every live clipping gig, ranked by pay</h1>
- <p class="sub">All open campaigns from Content Rewards and Vues in one list. Filter by where you post, set your minimum pay, and tap a gig to open its page.</p>
+ <p class="sub">All open campaigns from Content Rewards, Vues and Promote.fun in one list. Filter by where you post, set your minimum pay, and tap a gig to open its page.</p>
  <div class="stats" id="stats"></div>
 <div class="join" id="join"><b>Get the top 10 in your inbox every morning. Free.</b>
   <form id="jf" novalidate><input id="jemail" type="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required><input id="jweb" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px"><button type="submit" id="jgo">Send me gigs</button></form>
@@ -86,6 +86,7 @@ footer{font-size:14px;color:var(--mute);padding:0 0 32px}
     <option value="">All sources</option>
     <option value="cr">Content Rewards</option>
     <option value="vues">Vues</option>
+    <option value="promote">Promote.fun</option>
    </select>
    <select id="type" aria-label="Type">
     <option value="">All types</option>
@@ -100,7 +101,7 @@ footer{font-size:14px;color:var(--mute);padding:0 0 32px}
  </div>
  <div id="list"><p>Loading gigs…</p></div>
  <button id="more" type="button" hidden>Show 50 more</button>
- <footer id="foot">Pay is the advertised rate per 1,000 views before platform fees. Budget left is the platform's own estimate. "UGC" means you film original content rather than clip. Clip Sheet is a working name and is not affiliated with Content Rewards or Vues. Vues shows exact rates inside its app after you join free. Vues links are Clip Sheet referral links: if you join through one, Clip Sheet may earn a small fee from Vues at no cost to you. Gigs tagged Gambling promote betting or casino brands: check you are old enough and that it is legal where you live.</footer>
+ <footer id="foot">Pay is the advertised rate per 1,000 views before platform fees. Budget left is the platform's own estimate. "UGC" means you film original content rather than clip. Clip Sheet is a working name and is not affiliated with Content Rewards, Vues or Promote.fun. Vues shows exact rates inside its app after you join free. Vues links are Clip Sheet referral links: if you join through one, Clip Sheet may earn a small fee from Vues at no cost to you. Gigs tagged Gambling promote betting or casino brands: check you are old enough and that it is legal where you live.</footer>
 </div>
 <script>
 {
@@ -124,7 +125,7 @@ function draw(){
  $('list').innerHTML=f.slice(0,shown).map(r=>{
   const pct=r.bu?Math.max(0,Math.min(100,Math.round((r.l??0)/r.bu*100))):0;
   const V=r.s==='vues';
-  return `<a class="g" href="${V?esc(r.u):'https://contentrewards.com/c/campaigns/'+encodeURIComponent(r.u)}" rel="noopener"><div class="rate"><span class="big">${esc(rate(r))}</span><small>${V?'in the Vues app':r.r==null?'shared prize pool':'per 1K views'}</small></div><div><h3>${esc(r.n)}</h3><div class="meta">${V?'On Vues'+(r.pd?' · '+esc(money(r.pd))+'+ paid to clippers so far':''):esc(r.b)}${r.mx?' · up to '+esc(money(r.mx))+' per clip':''}${r.la?' · launched '+esc(r.la):''}</div><div class="tags">${V&&/Gambling/.test(r.c)?'<span class="k">Gambling</span>':''}${r.t!=='Clipping'?`<span class="k">${esc(r.t)}</span>`:''}${r.p.map(p=>`<span>${esc(p)}</span>`).join('')}${r.c&&r.c.split(',')[0]!=='Gambling'?`<span>${esc(r.c.split(',')[0])}</span>`:''}</div></div><div class="left">${V?'Join free to see rates':r.l!=null?esc(money(r.l))+' of '+esc(money(r.bu))+' left':'Budget not shown'}${V?'':`<div class="bar"><div style="width:${pct}%"></div></div>`}<span class="go">${V?'Open on Vues':'Open gig'}</span></div></a>`}).join('')||'<p>No gigs match. Try fewer filters.</p>';
+  return `<a class="g" href="${/^https?:/.test(r.u)?esc(r.u):'https://contentrewards.com/c/campaigns/'+encodeURIComponent(r.u)}" rel="noopener"><div class="rate"><span class="big">${esc(rate(r))}</span><small>${V?'in the Vues app':r.r==null?'shared prize pool':'per 1K views'}</small></div><div><h3>${esc(r.n)}</h3><div class="meta">${V?'On Vues'+(r.pd?' · '+esc(money(r.pd))+'+ paid to clippers so far':''):esc(r.b)}${r.mx?' · up to '+esc(money(r.mx))+' per clip':''}${r.la?' · launched '+esc(r.la):''}</div><div class="tags">${V&&/Gambling/.test(r.c)?'<span class="k">Gambling</span>':''}${r.t!=='Clipping'?`<span class="k">${esc(r.t)}</span>`:''}${r.p.map(p=>`<span>${esc(p)}</span>`).join('')}${r.c&&r.c.split(',')[0]!=='Gambling'?`<span>${esc(r.c.split(',')[0])}</span>`:''}</div></div><div class="left">${V?'Join free to see rates':r.l!=null?esc(money(r.l))+' of '+esc(money(r.bu))+' left':'Budget not shown'}${V?'':`<div class="bar"><div style="width:${pct}%"></div></div>`}<span class="go">${V?'Open on Vues':'Open gig'}</span></div></a>`}).join('')||'<p>No gigs match. Try fewer filters.</p>';
  $('more').hidden=f.length<=shown;
 }
 for(const id of['q','sort','min','type','src'])$(id).addEventListener('input',()=>{shown=50;draw()});

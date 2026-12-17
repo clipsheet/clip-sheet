@@ -26,6 +26,12 @@ jobs:
         run: pip install pillow==11.0.0
       - name: Pull live gigs
         run: python3 -I scripts/fetch_gigs.py gigs.json
+      - name: Pull promote.fun gigs
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          pip install playwright==1.49.1 && python3 -m playwright install --with-deps chromium
+          python3 -I scripts/fetch_promote.py gigs.json
       - name: Pull Vues brands
         run: python3 -I scripts/fetch_vues.py vues.json
       - name: Refresh the gig board
